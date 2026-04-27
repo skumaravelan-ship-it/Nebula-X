@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from slugify import slugify
 
 
@@ -29,13 +30,14 @@ class OrganizationCreate(OrganizationBase):
     # Slug can be omitted, it will be generated from name if not provided
     slug: str | None = Field(None, max_length=255)  # type: ignore[assignment]
 
-    @field_validator("slug", mode="before")
+    @model_validator(mode="before")
     @classmethod
-    def generate_slug_if_missing(cls, v: str | None, info: Any) -> str:
+    def generate_slug_if_missing(cls, data: Any) -> Any:
         """Auto-generate slug from name if not provided."""
-        if not v and "name" in info.data:
-            return slugify(info.data["name"])
-        return v if v else ""
+        if isinstance(data, dict):
+            if not data.get("slug") and data.get("name"):
+                data["slug"] = slugify(data["name"])
+        return data
 
 
 class OrganizationUpdate(BaseModel):

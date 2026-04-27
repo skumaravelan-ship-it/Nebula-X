@@ -7,8 +7,7 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import ForeignKey, String
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import ForeignKey, String, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from nebula_x.models.base import Base, SoftDeleteMixin, TimestampMixin, UUIDMixin
@@ -49,7 +48,7 @@ class LabSession(UUIDMixin, TimestampMixin, SoftDeleteMixin, Base):
     expires_at: Mapped[datetime | None] = mapped_column(nullable=True, index=True)
 
     # Flexible metadata (e.g., connection strings, provider details)
-    metadata_: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    metadata_: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
 
     # Idempotency key for provisioning worker (Phase 2)
     idempotency_key: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)

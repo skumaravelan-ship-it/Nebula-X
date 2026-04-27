@@ -1,0 +1,52 @@
+# Version control
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+*.egg
+dist
+build
+.eggs
+
+# Virtual environments
+.venv
+venv
+env
+
+# IDE / Editor
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Testing / Quality
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+coverage.xml
+
+# Docker
+docker-compose*.yml
+Dockerfile
+
+# Documentation / Meta
+*.md
+MDs/
+LICENSE
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+.env
+.env.*
+!.env.example

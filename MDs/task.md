@@ -247,15 +247,15 @@
 ## Step 14: Testing Foundation
 > Set up test infrastructure and write initial tests.
 
-- [ ] **14.1** Create `tests/conftest.py`
+- [x] **14.1** Create `tests/conftest.py`
   - aiosqlite in-memory engine for tests
   - `db_session` fixture — auto-create/drop tables per test
   - `async_client` fixture — `httpx.AsyncClient` with `ASGITransport`
   - Override `get_db` dependency to use test session
 
-- [ ] **14.2** Create `tests/api/__init__.py` and `tests/api/v1/__init__.py`
+- [x] **14.2** Create `tests/api/__init__.py` and `tests/api/v1/__init__.py`
 
-- [ ] **14.3** Create `tests/api/v1/test_organizations.py`
+- [x] **14.3** Create `tests/api/v1/test_organizations.py`
   - Test create organization (201)
   - Test list organizations (200, paginated)
   - Test get organization by ID (200)
@@ -264,20 +264,20 @@
   - Test delete organization (204)
   - Test create duplicate slug (409)
 
-- [ ] **14.4** Create `tests/api/v1/test_users.py`
+- [x] **14.4** Create `tests/api/v1/test_users.py`
   - Test create user (201)
   - Test list users + filter by org (200)
   - Test create user with invalid org (404/422)
   - Test duplicate email (409)
 
-- [ ] **14.5** Create `tests/api/v1/test_lab_sessions.py`
+- [x] **14.5** Create `tests/api/v1/test_lab_sessions.py`
   - Test create lab session (201)
   - Test list lab sessions + filters (200)
   - Test status transition valid (200)
   - Test status transition invalid (422)
   - Test get/update/delete
 
-- [ ] **14.6** Run tests: `python -m pytest tests/ -v`
+- [x] **14.6** Run tests: `python -m pytest tests/ -v`
 
 > **✅ Checkpoint 14:** `python -m pytest tests/ -v --tb=short` → **ALL PASSED** (green)
 
@@ -286,14 +286,14 @@
 ## Step 15: Docker Containerization
 > Containerize the application for reproducible deployments.
 
-- [ ] **15.1** Create `.dockerignore`
-- [ ] **15.2** Create `Dockerfile` (multi-stage: builder → runtime)
+- [x] **15.1** Create `.dockerignore`
+- [x] **15.2** Create `Dockerfile` (multi-stage: builder → runtime)
   - Stage 1: Install build deps, compile wheels
   - Stage 2: Copy wheels + source, create non-root user
   - `EXPOSE 8000`
   - `CMD ["uvicorn", "nebula_x.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]`
 
-- [ ] **15.3** Create `docker-compose.dev.yml`
+- [x] **15.3** Create `docker-compose.dev.yml`
   - `api` service: build from `.`, port 8000, volume mount for hot-reload, depends_on postgres + redis
   - `postgres` service: postgres:16-alpine, health check, persistent volume
   - `redis` service: redis:7-alpine, health check, persistent volume
@@ -309,7 +309,7 @@
 ## Step 16: Makefile
 > One-command project management.
 
-- [ ] **16.1** Create `Makefile` with all targets:
+- [x] **16.1** Create `Makefile` with all targets:
   - Setup: `install`, `install-prod`, `env`
   - Dev: `dev`, `shell`
   - Test: `test`, `test-cov`, `test-verbose`
@@ -326,7 +326,7 @@
 ## Step 17: README & Documentation
 > Professional documentation for onboarding.
 
-- [ ] **17.1** Create `README.md`
+- [x] **17.1** Create `README.md`
   - Project overview + architecture diagram (Mermaid)
   - Quick start: Local and Docker paths
   - Makefile command reference table
@@ -341,7 +341,7 @@
 ## Step 18: Final Verification (Phase 1 Complete)
 > End-to-end validation before declaring Phase 1 done.
 
-- [ ] **18.1** Run full test suite: `make test`
+- [x] **18.1** Run full test suite: `make test`
 - [ ] **18.2** Run linter: `make lint`
 - [ ] **18.3** Run with Docker: `make docker-up` → verify health
 - [ ] **18.4** Test CRUD flow manually via Swagger UI (`http://localhost:8000/docs`)

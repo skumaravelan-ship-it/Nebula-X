@@ -6,8 +6,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import MetaData
-from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy import MetaData, Uuid, DateTime
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 # Custom naming convention for constraints to ensure Alembic can generate correct
@@ -27,13 +26,16 @@ class Base(DeclarativeBase):
     """Base class for all SQLAlchemy declarative models."""
 
     metadata = metadata
+    type_annotation_map = {
+        datetime: DateTime(timezone=True),
+    }
 
 
 class UUIDMixin:
     """Mixin that adds a UUID primary key."""
 
     id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        Uuid(),
         primary_key=True,
         default=uuid.uuid4,
         sort_order=-100,  # Ensure it comes first in columns

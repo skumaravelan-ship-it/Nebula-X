@@ -1,7 +1,39 @@
-version: '3.8'
-
 services:
-  db:
+  # ---------------------------------------------------------------------------
+  # API — FastAPI application
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src  # Hot-reload via watchfiles
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://nebula:nebula_secret@postgres:5432/nebula_x
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      DEBUG: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      uvicorn nebula_x.main:create_app --factory
+      --host 0.0.0.0 --port 8000 --reload
+      --reload-dir /app/src
+    networks:
+      - nebula-network
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16
+  # ---------------------------------------------------------------------------
+  postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: nebula
@@ -16,7 +48,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - nebula-network
 
+  # ---------------------------------------------------------------------------
+  # Redis 7
+  # ---------------------------------------------------------------------------
   redis:
     image: redis:7-alpine
     ports:
@@ -28,7 +65,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - nebula-network
 
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  nebula-network:
+    driver: bridge

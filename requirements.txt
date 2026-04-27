@@ -1,0 +1,35 @@
+# =============================================================================
+# Nebula-X — Production Dependencies
+# Generated from pyproject.toml
+# =============================================================================
+
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Validation & settings
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+email-validator>=2.2.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.36
+asyncpg>=0.30.0
+alembic>=1.14.0
+
+# Structured logging
+structlog>=24.4.0
+
+# Task queue (Phase 2)
+celery[redis]>=5.4.0
+redis>=5.2.0
+
+# HTTP client
+httpx>=0.28.0
+
+# Auth (Phase 4)
+python-jose[cryptography]>=3.3.0
+
+# Utilities
+python-slugify>=8.0.4
+orjson>=3.10.0
