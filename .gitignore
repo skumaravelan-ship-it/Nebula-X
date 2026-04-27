@@ -1,0 +1,63 @@
+# =============================================================================
+# Nebula-X .gitignore
+# =============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# --- Testing ---
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+*.cover
+
+# --- Type checking ---
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# --- Linting ---
+.ruff_cache/
+
+# --- Environment ---
+.env
+.env.local
+.env.*.local
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Database ---
+*.db
+*.sqlite3
+
+# --- Logs ---
+*.log
+logs/
+
+# --- OS ---
+Thumbs.db
+.DS_Store
